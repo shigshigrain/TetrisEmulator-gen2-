@@ -140,7 +140,7 @@ void Solo::game_manage()
 	if (IsKeyDown(*KeyConfp1, KeyVal::G))
 	{
 		TEp1->CopyFiledP();
-		TEp1->StackGarbage(-1);
+		TEp1->StackGarbage(4);
 	}
 
 	if (IsKeyDown(*KeyConfp1, KeyVal::M))

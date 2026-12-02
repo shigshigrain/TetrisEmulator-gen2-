@@ -9,14 +9,14 @@ Ai::Ai(const InitData& init)
 	TEp1->Init(1);
 	AIp1 = std::make_unique<shig::AiShigune>(1);
 	AIp1->loadTE(*TEp1);
-	AIp1->SetExploreWidth({ 64, 256, 256, 256, 256, 256, 64, 64});
+	AIp1->SetExploreWidth({ 64, 512, 512, 512, 512, 512 });
 	
 	//
 	TEp2 = std::make_unique<shig::TetriEngine>(2);
 	TEp2->Init(2);
 	AIp2 = std::make_unique<shig::AiShigune>(2);
 	AIp2->loadTE(*TEp2);
-	AIp2->SetExploreWidth({ 64, 256, 256, 256, 256, 256, 64, 64 });
+	AIp2->SetExploreWidth({ 64, 512, 512, 512, 512, 512 });
 	
 	m_bg = Texture{ U"tex\\background\\background04D.png" };
 
@@ -141,7 +141,7 @@ void Ai::GameManage1p() {
 
 	if (IsKeyPressed(*KeyConfp1, KeyVal::G)) {
 		TEp1->CopyFiledP();
-		TEp1->StackGarbage(-1);
+		TEp1->StackGarbage(4);
 
 	}
 
