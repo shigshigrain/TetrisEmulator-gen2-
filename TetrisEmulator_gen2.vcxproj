@@ -49,7 +49,7 @@
     <CharacterSet>Unicode</CharacterSet>
     <UseInteloneTBB>true</UseInteloneTBB>
     <EnableDPCppRuntimeEnvironment>false</EnableDPCppRuntimeEnvironment>
-    <InstrumentInteloneTBB>false</InstrumentInteloneTBB>
+    <InstrumentInteloneTBB>true</InstrumentInteloneTBB>
     <UseDynamicDebugging>true</UseDynamicDebugging>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
@@ -232,11 +232,12 @@
       <SubSystem>Windows</SubSystem>
       <DelayLoadDLLs>advapi32.dll;crypt32.dll;dwmapi.dll;gdi32.dll;imm32.dll;ole32.dll;oleaut32.dll;opengl32.dll;shell32.dll;shlwapi.dll;user32.dll;winmm.dll;ws2_32.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
       <AdditionalLibraryDirectories>$(vs_repos)\GraySeaAI\x64\ReleaseLib</AdditionalLibraryDirectories>
-      <AdditionalDependencies>C:\Program Files (x86)\Intel\oneAPI\compiler\2026.1\lib\libircmt.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\2026.1\lib\libirc.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\2026.1\lib\svml_dispmt.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\2026.1\lib\libdecimal.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\2026.1\lib\libmmt.lib;$(vs_repos)\GraySeaAI\x64\ReleaseLib\GraySeaAI.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>C:\Program Files (x86)\Intel\oneAPI\compiler\latest\lib\libircmt.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\latest\lib\libirc.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\latest\lib\svml_dispmt.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\latest\lib\libdecimal.lib;C:\Program Files (x86)\Intel\oneAPI\compiler\latest\lib\libmmt.lib;$(vs_repos)\GraySeaAI\x64\ReleaseLib\GraySeaAI.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <UseDynamicDebugging>true</UseDynamicDebugging>
       <Profile>false</Profile>
       <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
-      <LargeAddressAware>true</LargeAddressAware>
+      <LargeAddressAware>
+      </LargeAddressAware>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /I /D /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App"</Command>
