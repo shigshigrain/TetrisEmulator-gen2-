@@ -9,15 +9,17 @@ Ai::Ai(const InitData& init)
 	TEp1->Init(1);
 	AIp1 = std::make_unique<shig::AiShigune>(1);
 	AIp1->loadTE(*TEp1);
-	AIp1->SetExploreWidth({ 64, 512, 512, 512, 512, 512 });
-	
+	AIp1->SetExploreWidth({ 64, 1024, 1024, 512, 512, 512 });
+	//AIp1->SetExploreWidth({ 64, 1024, 512, 256, 128, 64, 64, 64, 64 });
+
 	//
 	TEp2 = std::make_unique<shig::TetriEngine>(2);
 	TEp2->Init(2);
 	AIp2 = std::make_unique<shig::AiShigune>(2);
 	AIp2->loadTE(*TEp2);
-	AIp2->SetExploreWidth({ 64, 512, 512, 512, 512, 512 });
-	
+	AIp2->SetExploreWidth({ 64, 1024, 1024, 512, 512, 512 });
+	//AIp2->SetExploreWidth({ 64, 1024, 512, 256, 128, 64, 64, 64, 64 });
+
 	m_bg = Texture{ U"tex\\background\\background04D.png" };
 
 	KeyConfp1 = make_unique<KeyConf>();
