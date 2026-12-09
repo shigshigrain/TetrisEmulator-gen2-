@@ -9,7 +9,7 @@ Ai::Ai(const InitData& init)
 	TEp1->Init(1);
 	AIp1 = std::make_unique<shig::AiShigune>(1);
 	AIp1->loadTE(*TEp1);
-	AIp1->SetExploreWidth({ 64, 1024, 1024, 512, 512, 512 });
+	AIp1->SetExploreWidth({ 64, 1024, 1024, 1024, 512, 512 });
 	//AIp1->SetExploreWidth({ 64, 1024, 512, 256, 128, 64, 64, 64, 64 });
 
 	//
@@ -17,7 +17,7 @@ Ai::Ai(const InitData& init)
 	TEp2->Init(2);
 	AIp2 = std::make_unique<shig::AiShigune>(2);
 	AIp2->loadTE(*TEp2);
-	AIp2->SetExploreWidth({ 64, 1024, 1024, 512, 512, 512 });
+	AIp2->SetExploreWidth({ 64, 1024, 1024, 1024, 512, 512 });
 	//AIp2->SetExploreWidth({ 64, 1024, 512, 256, 128, 64, 64, 64, 64 });
 
 	m_bg = Texture{ U"tex\\background\\background04D.png" };
@@ -58,7 +58,7 @@ Ai::Ai(const InitData& init)
 void Ai::update()
 {
 
-	if ((Time::GetMicrosec() - sec_time) >= refrashRateU120) {
+	if ((Time::GetMicrosec() - sec_time) >= refrashRateU60) {
 		sec_time = Time::GetMicrosec();
 		PassedFlame++;
 		KeyConfp1->SetDefault(); // キー入力情報のセット
